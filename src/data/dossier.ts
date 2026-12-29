@@ -293,7 +293,7 @@ export const dossierData = {
       summary:
         ' ',
     },
-] satisfies ActivityEntry[],
+] as ActivityEntry[],
       
 
 };
