@@ -1,0 +1,554 @@
+---
+import DossierLayout from '../layouts/DossierLayout.astro';
+import DossierSection from '../components/l1/DossierSection.astro';
+import CapabilityMatrix from '../components/l1/CapabilityMatrix.astro';
+import ExpandableDrawer from '../components/l1/ExpandableDrawer.astro';
+import { dossierData } from '../data/dossier';
+
+const flagshipProjects = dossierData.projects.filter((p) => p.flagship);
+const systemsProjects = dossierData.projects.filter((p) => !p.flagship);
+const featuredSystems = systemsProjects.slice(0, 3);
+const extraSystems = systemsProjects.slice(3);
+
+const featuredActivities = dossierData.activities.slice(0, dossierData.featuredActivitiesCount);
+const extraActivities = dossierData.activities.slice(dossierData.featuredActivitiesCount);
+---
+
+<DossierLayout
+  title={`${dossierData.identity.displayName} (${dossierData.identity.handle})`}
+  description={dossierData.identity.tagline}
+>
+  <DossierSection id="education" index="01" title="Education & Standardized Testing">
+    <div class="pulse-flow">
+      {dossierData.education.map((edu) => (
+        <article class={`pulse-block tint-${edu.tint}`}>
+          <div class="pulse-header">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="edu-period mono">{edu.period}</span>
+          </div>
+          <h3 class="edu-title">{edu.credential}</h3>
+          <p class="edu-inst">{edu.institutionOrBoard}</p>
+          <p class="edu-metric mono">{edu.headlineMetric}</p>
+          {edu.breakdown && edu.breakdown.length > 0 && (
+            <ul class="edu-breakdown">
+              {edu.breakdown.map((item) => (
+                <li class="mono">{item}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+  </DossierSection>
+
+  <DossierSection id="projects" index="02" title="Technical Projects">
+    <!-- Flagship Builds -->
+    <div class="flagship-grid">
+      {flagshipProjects.map((project) => (
+        <article class="flagship-card">
+          <div class="flagship-top">
+            <span class="mono flagship-year">{project.year}</span>
+            {project.status && <span class="status-pill mono">{project.status}</span>}
+          </div>
+
+          <h3 class="flagship-title">
+            {project.repoUrl ? (
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                <span>{project.title}</span>
+                <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            ) : (
+              project.title
+            )}
+          </h3>
+
+          <p class="entry-summary">{project.summary}</p>
+
+          {project.highlights && project.highlights.length > 0 && (
+            <ul class="entry-highlights">
+              {project.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          )}
+
+          <ul class="tag-row">
+            {project.stack.map((tech) => (
+              <li class="tag mono">{tech}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <!-- Systems & Foundational Builds Ledger -->
+    <div class="systems-subhead mono">Systems &amp; Foundational Engineering</div>
+    <div class="systems-grid">
+      {featuredSystems.map((project) => (
+        <article class="system-item">
+          <div class="system-meta mono">
+            <span>{project.year}</span>
+            {project.status && <span class="system-status">{project.status}</span>}
+          </div>
+          <h3 class="system-title">
+            {project.repoUrl ? (
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                <span>{project.title}</span>
+                <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            ) : (
+              project.title
+            )}
+          </h3>
+          <p class="system-summary">{project.summary}</p>
+          <ul class="tag-row">
+            {project.stack.map((tech) => (
+              <li class="tag mono">{tech}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    {extraSystems.length > 0 && (
+      <ExpandableDrawer label="View additional builds & notes" count={extraSystems.length}>
+        <div class="systems-grid">
+          {extraSystems.map((project) => (
+            <article class="system-item">
+              <div class="system-meta mono">
+                <span>{project.year}</span>
+                {project.status && <span class="system-status">{project.status}</span>}
+              </div>
+              <h3 class="system-title">
+                {project.repoUrl ? (
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                    <span>{project.title}</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                ) : (
+                  project.title
+                )}
+              </h3>
+              <p class="system-summary">{project.summary}</p>
+              <ul class="tag-row">
+                {project.stack.map((tech) => (
+                  <li class="tag mono">{tech}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </ExpandableDrawer>
+    )}
+  </DossierSection>
+
+  <DossierSection id="capabilities" index="03" title="Capability Matrix">
+    <CapabilityMatrix groups={dossierData.capabilities} />
+  </DossierSection>
+
+  <DossierSection id="activities" index="04" title="Leadership & Field Experience">
+    <div class="activity-ledger">
+      {featuredActivities.map((act) => (
+        <article class="activity-row">
+          <!-- Left: Category / Experience Type -->
+          <div class="activity-type">
+            <span class="type-rule" aria-hidden="true"></span>
+            <span class="type-label mono">{act.category}</span>
+          </div>
+
+          <!-- Center: Title, Verified Credential & Substance -->
+          <div class="activity-body">
+            <div class="activity-head">
+              <h3 class="activity-title">{act.title}</h3>
+              {act.credential && <span class="credential-badge mono">{act.credential}</span>}
+            </div>
+            {act.roleOrLocation && <p class="activity-role">{act.roleOrLocation}</p>}
+            <p class="entry-summary">{act.summary}</p>
+            {act.highlights && act.highlights.length > 0 && (
+              <ul class="entry-highlights">
+                {act.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <!-- Right: Date / Period -->
+          <div class="activity-date mono">{act.period}</div>
+        </article>
+      ))}
+    </div>
+
+    {extraActivities.length > 0 && (
+      <ExpandableDrawer label="View additional experience" count={extraActivities.length}>
+        <div class="activity-ledger">
+          {extraActivities.map((act) => (
+            <article class="activity-row">
+              <div class="activity-type">
+                <span class="type-rule" aria-hidden="true"></span>
+                <span class="type-label mono">{act.category}</span>
+              </div>
+
+              <div class="activity-body">
+                <div class="activity-head">
+                  <h3 class="activity-title">{act.title}</h3>
+                  {act.credential && <span class="credential-badge mono">{act.credential}</span>}
+                </div>
+                {act.roleOrLocation && <p class="activity-role">{act.roleOrLocation}</p>}
+                <p class="entry-summary">{act.summary}</p>
+                {act.highlights && act.highlights.length > 0 && (
+                  <ul class="entry-highlights">
+                    {act.highlights.map((h) => (
+                      <li>{h}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div class="activity-date mono">{act.period}</div>
+            </article>
+          ))}
+        </div>
+      </ExpandableDrawer>
+    )}
+  </DossierSection>
+</DossierLayout>
+
+<style>
+  /* Organic Pulse Blocks for Education */
+  .pulse-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem 2rem;
+    align-items: start;
+  }
+
+  .pulse-block {
+    padding: 1.45rem 1.55rem;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: transform var(--duration-hover) var(--ease-quiet), border-color var(--duration-hover) var(--ease-quiet);
+  }
+
+  .pulse-block:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+
+  .tint-mineral {
+    background-color: rgba(218, 228, 232, 0.52);
+    border-radius: 22px 6px 26px 8px;
+  }
+
+  .tint-sage {
+    background-color: rgba(220, 229, 223, 0.52);
+    border-radius: 8px 26px 10px 24px;
+  }
+
+  .tint-vellum {
+    background-color: rgba(235, 228, 216, 0.52);
+    border-radius: 24px 12px 6px 26px;
+  }
+
+  .pulse-header {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-deep, var(--accent));
+    animation: soft-pulse 3.6s ease-in-out infinite;
+  }
+
+  @keyframes soft-pulse {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      animation: none;
+      opacity: 0.8;
+    }
+  }
+
+  .edu-period {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .edu-title {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .edu-inst {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+
+  .edu-metric {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--accent-deep, var(--accent));
+    margin-top: 0.25rem;
+  }
+
+  .edu-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+    padding-top: 0.6rem;
+    margin-top: 0.2rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* Projects Visual Hierarchy */
+  .flagship-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .flagship-card {
+    padding: 1.65rem 1.75rem;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-left: 3.5px solid var(--accent-deep, var(--accent));
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .flagship-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .flagship-year {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .status-pill,
+  .credential-badge {
+    font-size: 0.71rem;
+    font-weight: 500;
+    padding: 0.16rem 0.58rem;
+    border-radius: 2px;
+    background-color: var(--accent-soft);
+    color: var(--accent-deep, var(--accent));
+    border: 1px solid rgba(44, 58, 58, 0.25);
+    white-space: nowrap;
+  }
+
+  .flagship-title {
+    font-size: 1.28rem;
+    line-height: 1.25;
+  }
+
+  .flagship-title a,
+  .system-title a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: color var(--duration-hover) var(--ease-quiet);
+  }
+
+  .flagship-title a:hover,
+  .system-title a:hover {
+    color: var(--accent-deep, var(--accent));
+  }
+
+  .arrow-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--accent-deep, var(--accent));
+  }
+
+  .systems-subhead {
+    margin-top: 1rem;
+    font-size: 0.73rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .system-item {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .system-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+  }
+
+  .system-status {
+    color: var(--accent-deep, var(--accent));
+  }
+
+  .system-title {
+    font-size: 1.04rem;
+    line-height: 1.3;
+  }
+
+  .system-summary {
+    font-size: 0.87rem;
+    color: var(--ink-secondary);
+  }
+
+  /* Leadership & Field Experience — Left-to-Right Editorial Ledger */
+  .activity-ledger {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .activity-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 820px) {
+    .activity-row {
+      grid-template-columns: 185px minmax(0, 1fr) 128px;
+      align-items: start;
+    }
+  }
+
+  .activity-type {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 0.25rem;
+  }
+
+  .type-rule {
+    width: 14px;
+    height: 1.5px;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .type-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-deep, var(--accent));
+  }
+
+  .activity-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .activity-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.85rem;
+  }
+
+  .activity-title {
+    font-size: 1.16rem;
+    line-height: 1.28;
+  }
+
+  .activity-role {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .activity-date {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    padding-top: 0.28rem;
+  }
+
+  @media (min-width: 820px) {
+    .activity-date {
+      text-align: right;
+    }
+  }
+
+  /* Shared Tags, Summaries & Evidence Lists */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .tag {
+    font-size: 0.71rem;
+    padding: 0.16rem 0.52rem;
+    background-color: var(--accent-soft);
+    color: var(--accent-deep, var(--accent));
+    border-radius: 2px;
+  }
+
+  .entry-summary {
+    font-size: 0.91rem;
+    color: var(--ink-secondary);
+    max-width: 68ch;
+  }
+
+  .entry-highlights {
+    margin-top: 0.25rem;
+    padding-left: 0.85rem;
+    border-left: 1.5px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .entry-highlights li {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    max-width: 66ch;
+  }
+</style>

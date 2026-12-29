@@ -1,0 +1,166 @@
+/* ==========================================================================
+   0xKestrel.github.io — 6-Level Concentric Depth Tokens
+   Blueprint (L1) -> Stone (L3) -> Parchment & Oxblood (L6)
+   ========================================================================== */
+
+@property --morph-shift {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}
+
+@keyframes ambient-morph {
+  0%, 100% {
+    --morph-shift: 0;
+  }
+  50% {
+    --morph-shift: 1;
+  }
+}
+
+:root {
+  /* Typography */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --page-max-width: 1180px;
+  --page-gutter: clamp(1.5rem, 5vw, 4.5rem);
+  --section-gap: clamp(3.5rem, 7vw, 5.5rem);
+
+  /* Motion */
+  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 220ms;
+
+  /* Default Depth (Level 1 — Blueprint Slate & Graphite, High Contrast) */
+  --bg-base: #eceeee;
+  --bg-surface: #e0e4e4;
+  --bg-elevated: #f6f7f7;
+  --ink-primary: #111518;
+  --ink-secondary: #2e383c;
+  --ink-muted: #566368;
+  --accent: #4a5a5a;
+  --accent-deep: #2c3a3a;
+  --accent-soft: rgba(74, 90, 90, 0.12);
+  --border-subtle: rgba(17, 21, 24, 0.13);
+  --border-strong: rgba(17, 21, 24, 0.30);
+  --morph-tint: #dde3e3;
+  --morph-accent-tint: #3a4c4c;
+}
+
+/* Level 1 — Blueprint Slate / Graphite */
+:root[data-depth='1'] {
+  --bg-base: #eceeee;
+  --bg-surface: #e0e4e4;
+  --bg-elevated: #f6f7f7;
+  --ink-primary: #111518;
+  --ink-secondary: #2e383c;
+  --ink-muted: #566368;
+  --accent: #4a5a5a;
+  --accent-deep: #2c3a3a;
+  --accent-soft: rgba(74, 90, 90, 0.12);
+  --border-subtle: rgba(17, 21, 24, 0.13);
+  --border-strong: rgba(17, 21, 24, 0.30);
+  --morph-tint: #dde3e3;
+  --morph-accent-tint: #3a4c4c;
+}
+
+/* Level 2 — The Briefs & Formal About Me */
+:root[data-depth='2'] {
+  --bg-base: #eeefec;
+  --bg-surface: #e5e6e2;
+  --bg-elevated: #f7f7f5;
+  --ink-primary: #181a1b;
+  --ink-secondary: #3a3e40;
+  --ink-muted: #5f6365;
+  --accent: #5f5250;
+  --accent-deep: #433735;
+  --accent-soft: rgba(95, 82, 80, 0.11);
+  --border-subtle: rgba(24, 26, 27, 0.13);
+  --border-strong: rgba(24, 26, 27, 0.28);
+  --morph-tint: #e6e5e1;
+  --morph-accent-tint: #6c5753;
+}
+
+/* Level 3 — The Hubs & Bridges (Stone) */
+:root[data-depth='3'] {
+  --bg-base: #f0eeea;
+  --bg-surface: #e7e4de;
+  --bg-elevated: #f7f5f2;
+  --ink-primary: #1d1b19;
+  --ink-secondary: #443e39;
+  --ink-muted: #69615b;
+  --accent: #7a4a45;
+  --accent-deep: #58312d;
+  --accent-soft: rgba(122, 74, 69, 0.12);
+  --border-subtle: rgba(29, 27, 25, 0.13);
+  --border-strong: rgba(29, 27, 25, 0.28);
+  --morph-tint: #eae4dc;
+  --morph-accent-tint: #85544e;
+}
+
+/* Level 4 — The Inner Circle (Warm Alabaster) */
+:root[data-depth='4'] {
+  --bg-base: #f1ede5;
+  --bg-surface: #e8e2d8;
+  --bg-elevated: #f8f5ef;
+  --ink-primary: #211c19;
+  --ink-secondary: #4a4039;
+  --ink-muted: #70645b;
+  --accent: #7a403a;
+  --accent-deep: #5a2a25;
+  --accent-soft: rgba(122, 64, 58, 0.12);
+  --border-subtle: rgba(33, 28, 25, 0.13);
+  --border-strong: rgba(33, 28, 25, 0.28);
+  --morph-tint: #ebe2d4;
+  --morph-accent-tint: #844942;
+}
+
+/* Level 5 — The Chronicle (Warm Cream) */
+:root[data-depth='5'] {
+  --bg-base: #f3ebe0;
+  --bg-surface: #eadfce;
+  --bg-elevated: #f9f3ea;
+  --ink-primary: #251d19;
+  --ink-secondary: #4e3f37;
+  --ink-muted: #736157;
+  --accent: #7b3630;
+  --accent-deep: #5b241f;
+  --accent-soft: rgba(123, 54, 48, 0.12);
+  --border-subtle: rgba(37, 29, 25, 0.14);
+  --border-strong: rgba(37, 29, 25, 0.28);
+  --morph-tint: #ede0cc;
+  --morph-accent-tint: #883e37;
+}
+
+/* Level 6 — The Vault (Parchment & Oxblood) */
+:root[data-depth='6'] {
+  --bg-base: #f4eadb;
+  --bg-surface: #ebdcc6;
+  --bg-elevated: #faf4ea;
+  --ink-primary: #2b1f1a;
+  --ink-secondary: #503c33;
+  --ink-muted: #745e53;
+  --accent: #7b2d26;
+  --accent-deep: #5a1d17;
+  --accent-soft: rgba(123, 45, 38, 0.12);
+  --border-subtle: rgba(43, 31, 26, 0.14);
+  --border-strong: rgba(43, 31, 26, 0.30);
+  --morph-tint: #eedec6;
+  --morph-accent-tint: #8b362e;
+}
+
+/* Subtle Continuous Color Morphing (GPU/compositor-friendly, zero JS) */
+:root {
+  animation: ambient-morph 54s ease-in-out infinite;
+  --bg-live: color-mix(in oklch, var(--bg-base), var(--morph-tint) calc(var(--morph-shift) * 3.5%));
+  --accent-live: color-mix(in oklch, var(--accent), var(--morph-accent-tint) calc(var(--morph-shift) * 3%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    animation: none;
+    --morph-shift: 0;
+  }
+}

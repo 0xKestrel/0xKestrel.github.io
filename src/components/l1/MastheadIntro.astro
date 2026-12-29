@@ -1,0 +1,413 @@
+---
+import { dossierData } from '../../data/dossier';
+
+const { identity, quickLinks } = dossierData;
+const activeLinks = quickLinks.filter((link) => link.enabled !== false);
+const mailtoHref = `mailto:${identity.email}?subject=${encodeURIComponent(identity.emailSubject)}`;
+
+// Pairwise physical forward-flip mapping: Welcome -> Pradyuman Yadav
+const flipPairs = [
+  { from: 'W', to: 'P' },
+  { from: 'e', to: 'r' },
+  { from: 'l', to: 'a' },
+  { from: 'c', to: 'd' },
+  { from: 'o', to: 'y' },
+  { from: 'm', to: 'u' },
+  { from: 'e', to: 'm' },
+  { from: '\u00A0', to: 'a' },
+  { from: '\u00A0', to: 'n' },
+  { from: '\u00A0', to: '\u00A0' },
+  { from: '\u00A0', to: 'Y' },
+  { from: '\u00A0', to: 'a' },
+  { from: '\u00A0', to: 'd' },
+  { from: '\u00A0', to: 'a' },
+  { from: '\u00A0', to: 'v' },
+];
+---
+
+<header class="masthead" id="masthead" data-intro="playing">
+  <!-- Full-screen kinetic intro stage -->
+  <div class="intro-stage" id="intro-stage" aria-hidden="true">
+    <p class="intro-kicker" id="intro-kicker">Welcome to the portfolio of</p>
+
+    <div class="flip-stage" id="flip-stage">
+      {flipPairs.map((pair, idx) => (
+        <span
+          class={`flip-slot ${pair.from === '\u00A0' ? 'is-extra' : ''}`}
+          style={`--idx: ${idx};`}
+        >
+          <span class="flip-face face-front">{pair.from}</span>
+          <span class="flip-face face-back">{pair.to}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Settled Symmetric 3-Column Editorial Masthead -->
+  <div class="masthead-grid">
+    <!-- Left spacer keeps center column mathematically dead-center on desktop -->
+    <div class="masthead-spacer" aria-hidden="true"></div>
+
+    <!-- True Center Identity Block -->
+    <div class="masthead-center">
+      <h1 class="masthead-name">{identity.displayName}</h1>
+
+      <p class="masthead-meta">
+        <a
+          href={identity.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="handle-inline mono"
+        >
+          {identity.handle}
+        </a>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="masthead-role">{identity.role}</span>
+      </p>
+
+      <div class="masthead-actions">
+        <a href={mailtoHref} class="editorial-btn btn-primary">
+          <span>Contact me</span>
+          <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        {activeLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            class="editorial-btn btn-quiet"
+          >
+            <span>{link.label}</span>
+            <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Right-aligned Bio Column -->
+    <aside class="masthead-bio" aria-label="Introduction">
+      <p>{identity.tagline}</p>
+    </aside>
+  </div>
+</header>
+
+<script>
+  const masthead = document.getElementById('masthead');
+  const stage = document.getElementById('intro-stage');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const finishIntro = () => {
+    if (!masthead) return;
+    masthead.setAttribute('data-intro', 'done');
+  };
+
+  if (!masthead || !stage || prefersReduced) {
+    finishIntro();
+  } else {
+    // 1. Hold huge "Welcome" clearly centered so the viewer takes it in
+    setTimeout(() => {
+      stage.classList.add('is-flipping');
+
+      // 2. After forward-flip wave completes (last letter ~1.25s + 0.7s flip),
+      //    hold briefly on "Pradyuman Yadav", then lift cleanly into the page
+      setTimeout(() => {
+        finishIntro();
+      }, 2150);
+    }, 900);
+  }
+</script>
+
+<style>
+  .masthead {
+    position: relative;
+    padding: clamp(3.5rem, 8vh, 5.5rem) 0 clamp(2.5rem, 5vh, 3.75rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ------------------------------------------------------------------------
+     Kinetic Intro Overlay (Large Centered "Welcome" -> Forward 3D Flip)
+     ------------------------------------------------------------------------ */
+  .intro-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    background-color: var(--bg-live, var(--bg-base));
+    padding: 1.5rem;
+    transition: opacity 560ms var(--ease-quiet), visibility 560ms var(--ease-quiet);
+  }
+
+  .masthead[data-intro='done'] .intro-stage {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .intro-kicker {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 520ms var(--ease-quiet), transform 520ms var(--ease-quiet);
+  }
+
+  .intro-stage.is-flipping .intro-kicker {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .flip-stage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    perspective: 900px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 7.6vw, 5.8rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .flip-slot {
+    position: relative;
+    display: inline-grid;
+    transform-style: preserve-3d;
+    /* Start compact when extra slots are empty during "Welcome" */
+    transition:
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--idx) * 65ms),
+      max-width 520ms var(--ease-quiet) calc(var(--idx) * 55ms),
+      opacity 420ms var(--ease-quiet) calc(var(--idx) * 55ms);
+  }
+
+  .flip-slot.is-extra {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .intro-stage.is-flipping .flip-slot.is-extra {
+    max-width: 1.1ch;
+    opacity: 1;
+    overflow: visible;
+  }
+
+  .flip-face {
+    grid-area: 1 / 1;
+    display: inline-block;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-origin: center bottom;
+    white-space: pre;
+    transition:
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--idx) * 65ms),
+      opacity 320ms var(--ease-quiet) calc(var(--idx) * 65ms + 120ms);
+  }
+
+  /* Front face ("Welcome") falls forward downward */
+  .face-front {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+
+  .intro-stage.is-flipping .face-front {
+    transform: rotateX(-95deg);
+    opacity: 0;
+  }
+
+  /* Back face ("Pradyuman Yadav") folds up from behind */
+  .face-back {
+    transform: rotateX(95deg);
+    opacity: 0;
+  }
+
+  .intro-stage.is-flipping .face-back {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+
+  /* ------------------------------------------------------------------------
+     Settled Masthead (Mathematically Centered Name + Right-Aligned Bio)
+     ------------------------------------------------------------------------ */
+  .masthead-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: end;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 580ms var(--ease-quiet), transform 580ms var(--ease-quiet);
+  }
+
+  .masthead[data-intro='done'] .masthead-grid {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .masthead-spacer {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .masthead-grid {
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .masthead-spacer {
+      display: block;
+    }
+  }
+
+  .masthead-center {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 960px) {
+    .masthead-center {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  .masthead-name {
+    font-size: clamp(2.5rem, 4.4vw, 3.55rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    margin-bottom: 0.55rem;
+    white-space: nowrap;
+  }
+
+  .masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (min-width: 960px) {
+    .masthead-meta {
+      justify-content: center;
+    }
+  }
+
+  .handle-inline {
+    font-weight: 500;
+    color: var(--accent-deep, var(--accent));
+    border-bottom: 1px solid rgba(44, 58, 58, 0.35);
+    padding-bottom: 1px;
+    transition: border-color var(--duration-hover) var(--ease-quiet), color var(--duration-hover) var(--ease-quiet);
+  }
+
+  .handle-inline:hover {
+    color: var(--ink-primary);
+    border-bottom-color: var(--ink-primary);
+  }
+
+  .meta-sep {
+    color: var(--ink-muted);
+  }
+
+  .masthead-role {
+    font-weight: 400;
+    color: var(--ink-secondary);
+  }
+
+  /* Refined Quiet-Luxury Small Buttons */
+  .masthead-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 960px) {
+    .masthead-actions {
+      justify-content: center;
+    }
+  }
+
+  .editorial-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.88rem;
+    font-size: 0.81rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: 2px;
+    transition:
+      background-color var(--duration-hover) var(--ease-quiet),
+      border-color var(--duration-hover) var(--ease-quiet),
+      color var(--duration-hover) var(--ease-quiet);
+  }
+
+  .btn-primary {
+    background-color: var(--accent-deep, #2c3a3a);
+    color: var(--bg-elevated, #f6f7f7);
+    border: 1px solid var(--accent-deep, #2c3a3a);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  .btn-quiet {
+    background-color: rgba(246, 247, 247, 0.72);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-quiet:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-deep, var(--accent));
+  }
+
+  .arrow-icon {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  /* Right-aligned Bio Column */
+  .masthead-bio {
+    font-size: 0.89rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+    max-width: 34ch;
+    padding-left: 1.15rem;
+    border-left: 1.5px solid var(--accent);
+  }
+
+  @media (min-width: 960px) {
+    .masthead-bio {
+      justify-self: end;
+      text-align: right;
+      padding-left: 0;
+      padding-right: 1.15rem;
+      border-left: none;
+      border-right: 1.5px solid var(--accent);
+    }
+  }
+</style>

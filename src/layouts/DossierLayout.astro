@@ -1,0 +1,78 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PaperPattern from '../components/l1/PaperPattern.astro';
+import MastheadIntro from '../components/l1/MastheadIntro.astro';
+import MarginaliaSlot from '../components/l1/MarginaliaSlot.astro';
+import { dossierData } from '../data/dossier';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} depth={1}>
+  <div class="page-canvas">
+    <PaperPattern />
+
+    <div class="page-inner">
+      <MastheadIntro />
+
+      <main class="dossier-main" id="main-content">
+        <slot />
+      </main>
+
+      <footer class="dossier-footer">
+        <div class="footer-meta mono">
+          <span>© 2026 {dossierData.identity.displayName}</span>
+          <span>Bathinda, Punjab, India</span>
+        </div>
+        <MarginaliaSlot />
+      </footer>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-canvas {
+    position: relative;
+    min-height: 100dvh;
+  }
+
+  .page-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: 0 var(--page-gutter) clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .dossier-main {
+    padding-top: clamp(2.75rem, 6vh, 4.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+
+  .dossier-footer {
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-meta {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+</style>

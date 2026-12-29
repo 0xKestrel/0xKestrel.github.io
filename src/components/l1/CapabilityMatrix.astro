@@ -1,0 +1,104 @@
+---
+import type { CapabilityGroup } from '../../data/dossier';
+
+interface Props {
+  groups: CapabilityGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<div class="capability-ledger">
+  {groups.map((group) => (
+    <div class="ledger-row">
+      <div class="ledger-domain">
+        <span class="domain-rule" aria-hidden="true"></span>
+        <h3 class="domain-title mono">{group.category}</h3>
+      </div>
+
+      <ul class="ledger-items">
+        {group.items.map((item) => (
+          <li class="ledger-item">
+            <span class="item-name">{item.name}</span>
+            {item.context && <span class="item-context">{item.context}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .capability-ledger {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem 2.5rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 720px) {
+    .ledger-row {
+      grid-template-columns: 210px minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .ledger-domain {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.2rem;
+  }
+
+  .domain-rule {
+    width: 18px;
+    height: 1.5px;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .domain-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-deep, var(--accent));
+  }
+
+  .ledger-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem 2rem;
+  }
+
+  .ledger-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--border-subtle);
+    transition: border-color var(--duration-hover) var(--ease-quiet);
+  }
+
+  .ledger-item:hover {
+    border-left-color: var(--accent-deep, var(--accent));
+  }
+
+  .item-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .item-context {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+</style>

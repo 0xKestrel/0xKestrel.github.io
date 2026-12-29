@@ -1,0 +1,61 @@
+---
+interface Props {
+  label: string;
+  count: number;
+}
+
+const { label, count } = Astro.props;
+---
+
+<details class="expandable-drawer">
+  <summary class="drawer-trigger">
+    <span class="drawer-label">{label}</span>
+    <span class="drawer-count mono">+{count}</span>
+  </summary>
+  <div class="drawer-content">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .expandable-drawer {
+    margin-top: 0.25rem;
+  }
+
+  .drawer-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--border-strong);
+    transition: color var(--duration-hover) var(--ease-quiet);
+  }
+
+  .drawer-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .drawer-trigger:hover {
+    color: var(--ink-primary);
+  }
+
+  .drawer-count {
+    font-size: 0.74rem;
+    color: var(--accent-live, var(--accent));
+  }
+
+  .expandable-drawer[open] .drawer-trigger {
+    margin-bottom: 1.25rem;
+  }
+
+  .drawer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+</style>

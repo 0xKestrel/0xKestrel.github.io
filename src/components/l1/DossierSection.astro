@@ -1,0 +1,51 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  title: string;
+}
+
+const { id, index, title } = Astro.props;
+---
+
+<section class="dossier-section" id={id} aria-labelledby={`${id}-heading`}>
+  <header class="section-header">
+    <span class="section-index mono">{index}</span>
+    <h2 id={`${id}-heading`} class="section-title">{title}</h2>
+  </header>
+  <div class="section-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .dossier-section {
+    scroll-margin-top: 2.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-index {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--accent-live, var(--accent));
+  }
+
+  .section-title {
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+    line-height: 1.25;
+  }
+
+  .section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+</style>

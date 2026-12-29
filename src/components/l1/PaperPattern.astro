@@ -1,0 +1,98 @@
+---
+// Formal archival bookplate & drafting vectors in graphite (#4a5a5a).
+// Higher contrast (0.26–0.42) so the craftsmanship reads clearly on #eceeee paper.
+// Scrolls naturally with the document.
+---
+
+<div class="paper-pattern" aria-hidden="true">
+  <svg
+    class="pattern-svg"
+    viewBox="0 0 1440 2400"
+    preserveAspectRatio="xMidYMin slice"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <!-- Top-left corner registration & drafting frame -->
+    <g stroke="#4a5a5a" opacity="0.34">
+      <path d="M44 116V44H116" stroke-width="1.2" />
+      <path d="M54 96V54H96" stroke-width="0.75" />
+      <circle cx="44" cy="44" r="3" fill="#4a5a5a" />
+      <!-- Scale ticks -->
+      <path d="M132 44H244M132 39V44M160 40V44M188 39V44M216 40V44M244 39V44" stroke-width="0.85" />
+    </g>
+
+    <!-- Top-right astrolabe / compass rosette -->
+    <g stroke="#4a5a5a" opacity="0.32">
+      <circle cx="1310" cy="170" r="142" stroke-width="1.1" stroke-dasharray="5 6" />
+      <circle cx="1310" cy="170" r="126" stroke-width="0.75" />
+      <circle cx="1310" cy="170" r="68" stroke-width="0.95" />
+      <circle cx="1310" cy="170" r="6" fill="#4a5a5a" />
+      <path d="M1310 18V322M1158 170H1462" stroke-width="0.8" />
+      <path d="M1208 68L1412 272M1412 68L1208 272" stroke-width="0.6" stroke-dasharray="3 7" />
+      <!-- Cardinal diamonds -->
+      <polygon points="1310,36 1316,44 1310,52 1304,44" fill="#4a5a5a" />
+      <polygon points="1310,288 1316,296 1310,304 1304,296" fill="#4a5a5a" />
+    </g>
+
+    <!-- Fine horizontal datum ornament below masthead zone -->
+    <g stroke="#4a5a5a" opacity="0.28">
+      <line x1="60" y1="430" x2="180" y2="430" stroke-width="0.9" />
+      <polygon points="190,425 196,430 190,435 184,430" fill="#4a5a5a" />
+      <line x1="1260" y1="430" x2="1380" y2="430" stroke-width="0.9" />
+      <polygon points="1250,425 1256,430 1250,435 1244,430" fill="#4a5a5a" />
+    </g>
+
+    <!-- Mid-left orbital arc & technical vector triangle -->
+    <g stroke="#4a5a5a" opacity="0.30">
+      <path d="M-30 820 A 250 250 0 0 1 205 1090" stroke-width="1.15" />
+      <path d="M-30 842 A 228 228 0 0 1 182 1090" stroke-width="0.7" stroke-dasharray="4 6" />
+      <polygon points="62,1020 132,1090 62,1090" stroke-width="1.05" />
+      <circle cx="155" cy="924" r="16" stroke-width="0.9" />
+      <circle cx="155" cy="924" r="3.5" fill="#4a5a5a" />
+      <line x1="62" y1="1115" x2="210" y2="1115" stroke-width="0.75" stroke-dasharray="2 5" />
+    </g>
+
+    <!-- Mid-right formal folio emblem (rotated double square) -->
+    <g stroke="#4a5a5a" opacity="0.28">
+      <rect x="1258" y="1090" width="96" height="96" stroke-width="1.05" />
+      <rect x="1258" y="1090" width="96" height="96" transform="rotate(45 1306 1138)" stroke-width="0.9" />
+      <circle cx="1306" cy="1138" r="24" stroke-width="0.85" />
+      <circle cx="1306" cy="1138" r="3.5" fill="#4a5a5a" />
+      <line x1="1210" y1="1220" x2="1402" y2="1220" stroke-width="0.75" stroke-dasharray="4 5" />
+    </g>
+
+    <!-- Lower-left architectural chevron & arc -->
+    <g stroke="#4a5a5a" opacity="0.28">
+      <circle cx="96" cy="1710" r="96" stroke-width="1" stroke-dasharray="4 7" />
+      <circle cx="96" cy="1710" r="52" stroke-width="0.8" />
+      <path d="M96 1600V1820M-10 1710H202" stroke-width="0.75" />
+      <polygon points="96,1696 110,1710 96,1724 82,1710" stroke-width="1" />
+    </g>
+
+    <!-- Lower-right corner registration & geometric seal -->
+    <g stroke="#4a5a5a" opacity="0.32">
+      <polygon points="1310,1870 1378,1976 1242,1976" stroke-width="1.05" />
+      <polygon points="1310,1902 1356,1968 1264,1968" stroke-width="0.7" />
+      <circle cx="1310" cy="1946" r="4" fill="#4a5a5a" />
+      <path d="M1396 2264V2336H1324" stroke-width="1.2" />
+      <path d="M1386 2284V2326H1344" stroke-width="0.75" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .paper-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .pattern-svg {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    display: block;
+  }
+</style>
